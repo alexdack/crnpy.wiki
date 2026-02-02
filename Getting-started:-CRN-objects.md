@@ -47,7 +47,7 @@ To save the *CRN* in a human-readable format invoke the *save* method.
 crn.save("ex_crn.txt")
 ```
 
-## Numerical integration
+# Numerical integration
 To numerically integrate the *CRN* object invoke the *integrate* method with parameters *t_length* and *t_step*.
 ```python
 t_length = 0.01
