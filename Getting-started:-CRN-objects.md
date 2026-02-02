@@ -1,13 +1,7 @@
-# Getting started: *CRN*
-This wiki shows several examples of using the *CRN* class.
+This wiki page shows several examples of using the *CRN* class.
 
-* [Instantiating a CRN object](#instantiating-a-CRN-object)
-* [View and save as human-readable CRN](#view-and-save-as-human-readable-crn)
-* [Numerical integration](#numerical-integration)
-* [Distance between CRNs](#distance-between-crns)
-
-## Instantiating a CRN object
-### CRN from_random
+# Instantiating a CRN object
+## CRN from_random
 ```python
 import crnpy
 
@@ -19,7 +13,7 @@ crn = crnpy.create_crn(from_random={
 })
 ```
 
-### CRN from_arrays
+## CRN from_arrays
 ```python
 import crnpy
 
@@ -35,7 +29,7 @@ crn = crnpy.create_crn(from_arrays={
     "product_stoichiometry":prod_stoch,
 })
 ```
-### CRN from_file
+## CRN from_file
 ```python
 import crnpy
 
@@ -43,7 +37,7 @@ crn = crnpy.create_crn(from_file= {
     "filename": "ex_crn.txt"
 })
 ```
-## View and save as human-readable CRN
+# View and save as human-readable CRN
 To view the *CRN* object in a human-readable format call the *print* function on the object.
 ```python
 print(crn)
@@ -63,7 +57,7 @@ sol_crn = crn.integrate(t_length, t_step)
 > [!NOTE]
 > *integrate* maps the *CRN* to a mass-action ordinary differential equation (ODE) and applies [SciPy's *solve_ivp*](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html). This means that the time-trajectory will start from *crn.initial_concentrations* and time will start from zero increasing in steps of *t_step* until *t_length-t_step*.
 
-## Distance between CRNs
+# Distance between CRNs
 To compute the mean-squared error between a subset of chemical species, which are present in both *CRN* objects, invoke the *distance_from* method on a *CRN* object and pass the other *CRN* object as an arguement.
 
 ```python
