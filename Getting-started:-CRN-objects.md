@@ -84,3 +84,29 @@ distance = crn_1.distance_from(crn_2, ['S_1'], t_length, t_step )
 print(distance)
 ```
 
+# CRNs steady states
+The package provides some tools that can be used with Julia to compute the steady states of a given CRN.
+
+```python
+import julia
+julia.install()
+from julia import Main
+
+vars, ode_system = crn_1.steady_states_eqs()
+
+eval_string = f"""
+using HomotopyContinuation
+
+@var {vars}
+
+f = [ode_system]
+
+result = solve(f)
+
+solutions(result; only_nonsingular=false, only_finite=false)
+"""
+
+solutions = Main.eval(eval_string)
+```
+
+
